@@ -1,0 +1,11 @@
+[package]
+name = "advent-of-code-2026"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+itertools = "0.15.0"
+
+[profile.dev]
+opt-level = 0
+debug = true
