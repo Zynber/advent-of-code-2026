@@ -65,7 +65,7 @@ fn part_2<'a>(input: impl IntoIterator<Item = &'a Waypoint>) -> i32 {
 }
 
 fn main() {
-    const INPUT: &str = include_str!("../../inputs/02.txt");
+    const INPUT: &str = include_str!("../../inputs/02/input.txt");
     solve!(INPUT, parse_input, part_1, part_2);
 }
 
@@ -78,35 +78,35 @@ mod tests {
 
     static EX_1: LazyLock<[Vec<Waypoint>; EX_COUNT]> = LazyLock::new(|| {
         [
-            parse_input(include_str!("../../inputs/02_ex_1_1.txt")),
-            parse_input(include_str!("../../inputs/02_ex_1_2.txt")),
-            parse_input(include_str!("../../inputs/02_ex_1_3.txt")),
-            parse_input(include_str!("../../inputs/02_ex_1_4.txt")),
+            parse_input(include_str!("../../inputs/02/ex_1_1.txt")),
+            parse_input(include_str!("../../inputs/02/ex_1_2.txt")),
+            parse_input(include_str!("../../inputs/02/ex_1_3.txt")),
+            parse_input(include_str!("../../inputs/02/ex_1_4.txt")),
         ]
     });
     static SOL_1: LazyLock<[i32; EX_COUNT]> = LazyLock::new(|| {
         [
-            include_str!("../../inputs/02_ex_1_1_sol.txt"),
-            include_str!("../../inputs/02_ex_1_2_sol.txt"),
-            include_str!("../../inputs/02_ex_1_3_sol.txt"),
-            include_str!("../../inputs/02_ex_1_4_sol.txt"),
+            include_str!("../../inputs/02/ex_1_1_sol.txt"),
+            include_str!("../../inputs/02/ex_1_2_sol.txt"),
+            include_str!("../../inputs/02/ex_1_3_sol.txt"),
+            include_str!("../../inputs/02/ex_1_4_sol.txt"),
         ]
         .map(|s| s.trim().parse().unwrap())
     });
     static EX_2: LazyLock<[Vec<Waypoint>; EX_COUNT]> = LazyLock::new(|| {
         [
-            parse_input(include_str!("../../inputs/02_ex_2_1.txt")),
-            parse_input(include_str!("../../inputs/02_ex_2_2.txt")),
-            parse_input(include_str!("../../inputs/02_ex_2_3.txt")),
-            parse_input(include_str!("../../inputs/02_ex_2_4.txt")),
+            parse_input(include_str!("../../inputs/02/ex_2_1.txt")),
+            parse_input(include_str!("../../inputs/02/ex_2_2.txt")),
+            parse_input(include_str!("../../inputs/02/ex_2_3.txt")),
+            parse_input(include_str!("../../inputs/02/ex_2_4.txt")),
         ]
     });
     static SOL_2: LazyLock<[i32; EX_COUNT]> = LazyLock::new(|| {
         [
-            include_str!("../../inputs/02_ex_2_1_sol.txt"),
-            include_str!("../../inputs/02_ex_2_2_sol.txt"),
-            include_str!("../../inputs/02_ex_2_3_sol.txt"),
-            include_str!("../../inputs/02_ex_2_4_sol.txt"),
+            include_str!("../../inputs/02/ex_2_1_sol.txt"),
+            include_str!("../../inputs/02/ex_2_2_sol.txt"),
+            include_str!("../../inputs/02/ex_2_3_sol.txt"),
+            include_str!("../../inputs/02/ex_2_4_sol.txt"),
         ]
         .map(|s| s.trim().parse().unwrap())
     });

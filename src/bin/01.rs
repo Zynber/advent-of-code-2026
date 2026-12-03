@@ -31,7 +31,7 @@ fn part_2(input: &[i32]) -> i32 {
 }
 
 fn main() {
-    const INPUT: &str = include_str!("../../inputs/01.txt");
+    const INPUT: &str = include_str!("../../inputs/01/input.txt");
     solve!(INPUT, parse_input, part_1, part_2);
 }
 
@@ -41,15 +41,15 @@ mod tests {
     use std::sync::LazyLock;
 
     static EX: LazyLock<Vec<i32>> =
-        LazyLock::new(|| parse_input(include_str!("../../inputs/01_ex.txt")));
+        LazyLock::new(|| parse_input(include_str!("../../inputs/01/ex.txt")));
     static SOL_1: LazyLock<i32> = LazyLock::new(|| {
-        include_str!("../../inputs/01_ex_sol_1.txt")
+        include_str!("../../inputs/01/ex_sol_1.txt")
             .trim()
             .parse()
             .unwrap()
     });
     static SOL_2: LazyLock<i32> = LazyLock::new(|| {
-        include_str!("../../inputs/01_ex_sol_2.txt")
+        include_str!("../../inputs/01/ex_sol_2.txt")
             .trim()
             .parse()
             .unwrap()
