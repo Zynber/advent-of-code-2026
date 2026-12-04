@@ -38,30 +38,34 @@ fn main() {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use std::sync::LazyLock;
 
-    static EX: LazyLock<Vec<i32>> =
-        LazyLock::new(|| parse_input(include_str!("../../inputs/01/ex.txt")));
-    static SOL_1: LazyLock<i32> = LazyLock::new(|| {
-        include_str!("../../inputs/01/ex_sol_1.txt")
-            .trim()
-            .parse()
-            .unwrap()
-    });
-    static SOL_2: LazyLock<i32> = LazyLock::new(|| {
-        include_str!("../../inputs/01/ex_sol_2.txt")
-            .trim()
-            .parse()
-            .unwrap()
-    });
+    const EX: &str = include_str!("../../inputs/01/ex.txt");
+    const SOL_1: i32 = match i32::from_str_radix(
+        include_str!("../../inputs/01/ex_sol_1.txt").trim_ascii(),
+        10,
+    ) {
+        Ok(n) => n,
+        Err(_) => {
+            panic!()
+        }
+    };
+    const SOL_2: i32 = match i32::from_str_radix(
+        include_str!("../../inputs/01/ex_sol_2.txt").trim_ascii(),
+        10,
+    ) {
+        Ok(n) => n,
+        Err(_) => {
+            panic!()
+        }
+    };
 
     #[test]
     fn test_part1() {
-        assert_eq!(part_1(&EX), *SOL_1);
+        assert_eq!(part_1(&parse_input(EX)), SOL_1);
     }
 
     #[test]
     fn test_part2() {
-        assert_eq!(part_2(&EX), *SOL_2);
+        assert_eq!(part_2(&parse_input(EX)), SOL_2);
     }
 }

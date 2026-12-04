@@ -72,56 +72,80 @@ fn main() {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use std::{iter::zip, sync::LazyLock};
+    use seq_macro::seq;
 
-    const EX_COUNT: usize = 4;
-
-    static EX_1: LazyLock<[Vec<Waypoint>; EX_COUNT]> = LazyLock::new(|| {
-        [
-            parse_input(include_str!("../../inputs/02/ex_1_1.txt")),
-            parse_input(include_str!("../../inputs/02/ex_1_2.txt")),
-            parse_input(include_str!("../../inputs/02/ex_1_3.txt")),
-            parse_input(include_str!("../../inputs/02/ex_1_4.txt")),
-        ]
+    seq!(N in 1..=4 {
+        const EX_1: [&str; 4] = [
+            #(include_str!(
+                concat!(
+                    "../../inputs/02/ex_1_",
+                    stringify!(N),
+                    ".txt"
+                )
+            ).trim_ascii(),)*
+        ];
     });
-    static SOL_1: LazyLock<[i32; EX_COUNT]> = LazyLock::new(|| {
-        [
-            include_str!("../../inputs/02/ex_1_1_sol.txt"),
-            include_str!("../../inputs/02/ex_1_2_sol.txt"),
-            include_str!("../../inputs/02/ex_1_3_sol.txt"),
-            include_str!("../../inputs/02/ex_1_4_sol.txt"),
-        ]
-        .map(|s| s.trim().parse().unwrap())
+    seq!(N in 1..=4 {
+        const SOL_1: [i32; 4] = [
+            #(
+                match i32::from_str_radix(
+                    include_str!(
+                        concat!(
+                            "../../inputs/02/ex_1_",
+                            stringify!(N),
+                            "_sol.txt"
+                        )
+                    ).trim_ascii(),
+                    10
+                ) {
+                    Ok(n) => n,
+                    Err(_) => panic!(),
+                },
+            )*
+        ];
     });
-    static EX_2: LazyLock<[Vec<Waypoint>; EX_COUNT]> = LazyLock::new(|| {
-        [
-            parse_input(include_str!("../../inputs/02/ex_2_1.txt")),
-            parse_input(include_str!("../../inputs/02/ex_2_2.txt")),
-            parse_input(include_str!("../../inputs/02/ex_2_3.txt")),
-            parse_input(include_str!("../../inputs/02/ex_2_4.txt")),
-        ]
+    seq!(N in 1..=4 {
+        const EX_2: [&str; 4] = [
+            #(include_str!(
+                concat!(
+                    "../../inputs/02/ex_2_",
+                    stringify!(N),
+                    ".txt"
+                )
+            ).trim_ascii(),)*
+        ];
     });
-    static SOL_2: LazyLock<[i32; EX_COUNT]> = LazyLock::new(|| {
-        [
-            include_str!("../../inputs/02/ex_2_1_sol.txt"),
-            include_str!("../../inputs/02/ex_2_2_sol.txt"),
-            include_str!("../../inputs/02/ex_2_3_sol.txt"),
-            include_str!("../../inputs/02/ex_2_4_sol.txt"),
-        ]
-        .map(|s| s.trim().parse().unwrap())
+    seq!(N in 1..=4 {
+        const SOL_2: [i32; 4] = [
+            #(
+                match i32::from_str_radix(
+                    include_str!(
+                        concat!(
+                            "../../inputs/02/ex_2_",
+                            stringify!(N),
+                            "_sol.txt"
+                        )
+                    ).trim_ascii(),
+                    10
+                ) {
+                    Ok(n) => n,
+                    Err(_) => panic!(),
+                },
+            )*
+        ];
     });
 
     #[test]
     fn test_part1() {
-        for (ex, &sol) in zip(&*EX_1, &*SOL_1) {
-            assert_eq!(part_1(ex), sol);
+        for (ex, sol) in EX_1.iter().zip(SOL_1) {
+            assert_eq!(part_1(&parse_input(ex)), sol);
         }
     }
 
     #[test]
     fn test_part2() {
-        for (ex, &sol) in zip(&*EX_2, &*SOL_2) {
-            assert_eq!(part_2(ex), sol);
+        for (ex, sol) in EX_2.iter().zip(SOL_2) {
+            assert_eq!(part_2(&parse_input(ex)), sol);
         }
     }
 }
