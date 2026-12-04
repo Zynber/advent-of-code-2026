@@ -5,6 +5,7 @@ edition = "2024"
 
 [dependencies]
 itertools = "0.15.0"
+seq-macro = "0.3.6"
 
 [profile.dev]
 opt-level = 0
