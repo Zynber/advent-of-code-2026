@@ -4,6 +4,7 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
+bimap = "0.6.3"
 itertools = "0.15.0"
 seq-macro = "0.3.6"
 
