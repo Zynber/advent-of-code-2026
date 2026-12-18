@@ -79,14 +79,14 @@ fn parse_input(input: &str) -> Vec<Button> {
     input.trim().split(' ').map(Button::parse).collect_vec()
 }
 
-fn part_1(input: &[Button]) -> i32 {
+fn part_1(input: &[Button]) -> u32 {
     let mut set = HashSet::new();
 
     for (a, b, c) in iproduct!(input, input, input) {
         set.insert(c.apply(b.apply(a.apply(0))));
     }
 
-    set.iter().sum::<u32>() as i32
+    set.iter().sum::<u32>()
 }
 
 fn recurse(set: &mut HashSet<u32>, buttons: &[Button], curr: u32) {
@@ -99,11 +99,11 @@ fn recurse(set: &mut HashSet<u32>, buttons: &[Button], curr: u32) {
     }
 }
 
-fn part_2(input: &[Button]) -> i32 {
+fn part_2(input: &[Button]) -> u32 {
     let mut set = HashSet::new();
     set.insert(0);
     recurse(&mut set, input, 0);
-    set.iter().sum::<u32>() as i32
+    set.iter().sum::<u32>()
 }
 
 fn main() {
@@ -116,7 +116,7 @@ mod tests {
     use super::*;
 
     const EX_1: &str = include_str!("../../inputs/05/ex_1.txt");
-    const SOL_1: i32 = match i32::from_str_radix(
+    const SOL_1: u32 = match u32::from_str_radix(
         include_str!("../../inputs/05/ex_1_sol.txt").trim_ascii(),
         10,
     ) {
@@ -125,7 +125,7 @@ mod tests {
     };
 
     const EX_2: &str = include_str!("../../inputs/05/ex_2.txt");
-    const SOL_2: i32 = match i32::from_str_radix(
+    const SOL_2: u32 = match u32::from_str_radix(
         include_str!("../../inputs/05/ex_2_sol.txt").trim_ascii(),
         10,
     ) {

@@ -9,7 +9,7 @@ fn parse_input(input: &str) -> Vec<Vec<bool>> {
         .collect_vec()
 }
 
-fn part_1(input: &[Vec<bool>]) -> i32 {
+fn part_1(input: &[Vec<bool>]) -> usize {
     let row_count = input.len();
     let col_count = input[0].len();
 
@@ -24,12 +24,12 @@ fn part_1(input: &[Vec<bool>]) -> i32 {
                 .filter(|d| {
                     input[r + d][c + d] && input[r + d][c] && input[r][c + d]
                 })
-                .count() as i32
+                .count()
         })
         .sum()
 }
 
-fn part_2(input: &[Vec<bool>]) -> i32 {
+fn part_2(input: &[Vec<bool>]) -> usize {
     let row_count = input.len();
     let col_count = input[0].len();
 
@@ -51,7 +51,7 @@ fn part_2(input: &[Vec<bool>]) -> i32 {
                         && input[r + dr + dc][c + dc - dr]
                         && input[r + dr][c + dc]
                 })
-                .count() as i32
+                .count()
         })
         .sum()
 }
@@ -78,9 +78,9 @@ mod tests {
         ];
     });
     seq!(N in 01..=10 {
-        const SOL_1: [i32; 10] = [
+        const SOL_1: [usize; 10] = [
             #(
-                match i32::from_str_radix(
+                match usize::from_str_radix(
                     include_str!(
                         concat!(
                             "../../inputs/03/ex_1_",
@@ -108,9 +108,9 @@ mod tests {
         ];
     });
     seq!(N in 01..=08 {
-        const SOL_2: [i32; 8] = [
+        const SOL_2: [usize; 8] = [
             #(
-                match i32::from_str_radix(
+                match usize::from_str_radix(
                     include_str!(
                         concat!(
                             "../../inputs/03/ex_2_",

@@ -5,7 +5,7 @@ fn parse_input(input: &str) -> Vec<Vec<char>> {
     input.lines().map(|l| l.chars().collect_vec()).collect_vec()
 }
 
-fn solve_barcode(barcode: &[char]) -> i32 {
+fn solve_barcode(barcode: &[char]) -> usize {
     let constraints = barcode
         .iter()
         .enumerate()
@@ -22,18 +22,18 @@ fn solve_barcode(barcode: &[char]) -> i32 {
                 .step_by(test_len)
                 .all(|check_idx| ['?', **value].contains(&barcode[check_idx]))
         }) {
-            return test_len as i32;
+            return test_len;
         }
     }
 
-    (end_idx + 1) as i32
+    end_idx + 1
 }
 
-fn part_1(input: &[Vec<char>]) -> i32 {
+fn part_1(input: &[Vec<char>]) -> usize {
     input.iter().map(|b| solve_barcode(b)).sum()
 }
 
-fn part_2(input: &[Vec<char>]) -> i32 {
+fn part_2(input: &[Vec<char>]) -> usize {
     solve_barcode(&input.iter().flatten().copied().collect_vec())
 }
 
@@ -59,9 +59,9 @@ mod tests {
         ];
     });
     seq!(N in 1..=6 {
-        const SOL_1: [i32; 6] = [
+        const SOL_1: [usize; 6] = [
             #(
-                match i32::from_str_radix(
+                match usize::from_str_radix(
                     include_str!(
                         concat!(
                             "../../inputs/04/ex_1_",
