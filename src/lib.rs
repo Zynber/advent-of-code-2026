@@ -1,8 +1,8 @@
 use std::{fmt::Display, time::Instant};
 
-pub fn solve<T, U: Display, V: Display>(
-    raw_input: &str,
-    parser: impl FnOnce(&str) -> T,
+pub fn solve<'a, T, U: Display, V: Display>(
+    raw_input: &'a str,
+    parser: impl FnOnce(&'a str) -> T,
     part_1: impl FnOnce(&T) -> U,
     part_2: impl FnOnce(&T) -> Option<V>,
 ) {
